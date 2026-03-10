@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dr. Isha Vijay Raut</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI,Arial;
+background:linear-gradient(135deg,#1f4037,#99f2c8);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+max-width:700px;
+}
+
+h1{
+font-size:55px;
+margin-bottom:10px;
+}
+
+h2{
+font-size:30px;
+margin-bottom:20px;
+}
+
+.typing{
+font-size:22px;
+border-right:3px solid white;
+display:inline-block;
+white-space:nowrap;
+overflow:hidden;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#333;
+cursor:pointer;
+font-weight:bold;
+}
+
+.message{
+display:none;
+margin-top:30px;
+font-size:22px;
+line-height:1.6;
+}
+
+.heartbeat{
+margin:30px auto;
+width:300px;
+height:4px;
+background:white;
+position:relative;
+overflow:hidden;
+}
+
+.heartbeat::after{
+content:"";
+position:absolute;
+width:60px;
+height:4px;
+background:#00ffd5;
+left:-60px;
+animation:beat 2s linear infinite;
+}
+
+@keyframes beat{
+0%{left:-60px}
+100%{left:300px}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Congratulations 🎉</h1>
+
+<h2>Dr. Isha Vijay Raut 👩‍⚕️</h2>
+
+<div class="typing" id="typing"></div>
+
+<div class="heartbeat"></div>
+
+<button onclick="celebrate()">Celebrate 🎉</button>
+
+<div class="message" id="msg">
+
+I’ve seen how much effort and discipline it takes to reach this point.
+Years of studying, pressure, exams, and still pushing through it all.
+
+Today that hard work finally has a title in front of your name.
+
+<b>Dr. Isha Vijay Raut.</b>
+
+That’s something not many people can achieve.
+
+Also now I can officially say  
+<b>we have two family doctors hehe.</b>
+
+Seriously though — proud of you.
+
+<br><br>
+— Jayy
+
+</div>
+
+</div>
+
+<script>
+
+let text="The world just gained a new doctor today.";
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,60);
+}
+}
+
+type();
+
+function celebrate(){
+
+document.getElementById("msg").style.display="block";
+
+for(let i=0;i<100;i++){
+
+let conf=document.createElement("div");
+
+conf.className="confetti";
+
+conf.style.left=Math.random()*100+"vw";
+
+conf.style.backgroundColor="hsl("+Math.random()*360+",100%,50%)";
+
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>conf.remove(),5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
